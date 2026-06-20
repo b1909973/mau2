@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cửu Long Riverside — Sống chậm bên dòng sông</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0D2B28;
+    --ink-2:#123F3A;
+    --ink-3:#1B524B;
+    --gold:#C99A4B;
+    --gold-light:#E6C788;
+    --sand:#F4EEE1;
+    --sand-2:#ECE3D1;
+    --text-dark:#15302C;
+    --text-light:#F4EEE1;
+    --muted-dark:#5B6F6A;
+    --muted-light:#B9CEC8;
+    --radius:18px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Manrope',sans-serif;
+    background:var(--sand);
+    color:var(--text-dark);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  em{font-style:italic;font-weight:400;color:inherit;}
+  p{margin:0;line-height:1.7;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'Manrope',sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 26px;border-radius:999px;font-weight:700;font-size:14.5px;
+    border:1px solid transparent;cursor:pointer;transition:transform .25s ease, background .25s ease, color .25s ease;
+    font-family:'Manrope',sans-serif;
+  }
+  .btn-gold{background:var(--gold);color:var(--ink);}
+  .btn-gold:hover{transform:translateY(-2px);background:var(--gold-light);}
+  .btn-outline{background:transparent;border-color:rgba(244,238,225,.4);color:var(--text-light);}
+  .btn-outline:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold-light);}
+  .btn-outline-dark{background:transparent;border-color:rgba(21,48,44,.25);color:var(--text-dark);}
+  .btn-outline-dark:hover{transform:translateY(-2px);border-color:var(--ink);}
+
+  /* HEADER */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,43,40,.0);
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+    padding:22px 0;
+  }
+  .site-header.scrolled{
+    background:rgba(13,43,40,.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 30px rgba(0,0,0,.18);
+    padding:13px 0;
+  }
+  .header-inner{
+    max-width:var(--max);margin:0 auto;padding:0 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+  }
+  .logo{
+    font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:.02em;
+    color:var(--text-light);display:flex;flex-direction:column;line-height:1.05;
+  }
+  .logo span{font-family:'Manrope',sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.25em;color:var(--gold);margin-top:3px;}
+  .nav{display:flex;gap:30px;}
+  .nav a{font-size:14px;font-weight:600;color:var(--muted-light);transition:color .2s ease;}
+  .nav a:hover{color:var(--gold-light);}
+  .header-cta{display:flex;align-items:center;gap:16px;}
+  .hotline-btn{
+    font-size:13.5px;font-weight:700;color:var(--ink);background:var(--gold);
+    padding:11px 20px;border-radius:999px;white-space:nowrap;
+  }
+  .menu-toggle{display:none;background:none;border:none;font-size:24px;color:var(--text-light);cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    position:relative;background:radial-gradient(140% 100% at 80% 0%, #15453F 0%, var(--ink) 55%, #081E1C 100%);
+    color:var(--text-light);padding:60px 0 0;overflow:hidden;min-height:88vh;display:flex;flex-direction:column;justify-content:center;
+  }
+  .skyline{position:absolute;right:-5%;bottom:90px;width:62%;opacity:.55;pointer-events:none;}
+  .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(244,238,225,.05) 1px, transparent 1px);background-size:3px 3px;pointer-events:none;}
+  .hero-inner{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:60px 28px 140px;}
+  .hero h1{font-size:clamp(40px,6vw,72px);line-height:1.06;max-width:760px;}
+  .hero-desc{margin-top:24px;max-width:480px;font-size:16.5px;color:var(--muted-light);}
+  .hero-cta{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap;}
+  .hero-stats{
+    margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(244,238,225,.18);padding-top:30px;gap:20px;max-width:780px;
+  }
+  .stat-num{font-family:'Fraunces',serif;font-weight:600;font-size:30px;color:var(--gold-light);}
+  .stat-label{font-size:12px;color:var(--muted-light);margin-top:6px;letter-spacing:.02em;}
+  .wave-divider{position:absolute;bottom:-1px;left:0;width:100%;line-height:0;}
+
+  /* SECTION GENERIC */
+  .section{padding:120px 0;}
+  .section-light{background:var(--sand);color:var(--text-dark);}
+  .section-dark{background:var(--ink);color:var(--text-light);}
+  .section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:56px;flex-wrap:wrap;}
+  .pier{
+    font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;letter-spacing:.12em;
+    color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:6px 16px;
+  }
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);}
+
+  /* INTRO */
+  .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start;}
+  .intro-text p + p{margin-top:18px;}
+  .intro-text{font-size:16.5px;color:#3C534D;max-width:520px;}
+  .intro-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .istat{background:#fff;border-radius:var(--radius);padding:26px 22px;border:1px solid #E4DBC6;}
+  .istat .stat-num{color:var(--ink-3);font-size:28px;}
+  .istat .stat-label{color:var(--muted-dark);}
+
+  /* AMENITIES */
+  .amenities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(244,238,225,.12);border:1px solid rgba(244,238,225,.12);border-radius:var(--radius);overflow:hidden;}
+  .amenity{background:var(--ink);padding:36px 30px;transition:background .3s ease;}
+  .amenity:hover{background:var(--ink-2);}
+  .amenity svg{width:30px;height:30px;color:var(--gold-light);margin-bottom:18px;}
+  .amenity h3{font-size:18px;font-weight:600;margin-bottom:10px;}
+  .amenity p{font-size:14px;color:var(--muted-light);}
+
+  /* UNIT TABS */
+  .unit-tabs{display:flex;gap:10px;margin-bottom:36px;flex-wrap:wrap;}
+  .unit-tab-btn{
+    padding:11px 22px;border-radius:999px;border:1px solid #D9CCAA;background:transparent;
+    font-family:'Manrope',sans-serif;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--text-dark);
+    transition:all .25s ease;
+  }
+  .unit-tab-btn.active{background:var(--ink);border-color:var(--ink);color:var(--gold-light);}
+  .unit-panel{display:none;}
+  .unit-panel.active{display:grid;}
+  .unit-panel{grid-template-columns:.9fr 1.1fr;gap:50px;background:#fff;border:1px solid #E4DBC6;border-radius:24px;padding:44px;}
+  .unit-visual{
+    border-radius:16px;background:
+      repeating-linear-gradient(0deg, rgba(13,43,40,.06) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(90deg, rgba(13,43,40,.06) 0 1px, transparent 1px 28px),
+      linear-gradient(135deg,#F4EEE1,#EAE0C8);
+    min-height:280px;display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .unit-visual span{font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--muted-dark);}
+  .unit-info h3{font-size:24px;margin-bottom:6px;}
+  .unit-info .unit-price{font-family:'Fraunces',serif;font-size:22px;color:var(--ink-3);margin:16px 0 20px;}
+  .unit-meta{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px;}
+  .unit-meta div{border-top:1px solid #EDE4CC;padding-top:10px;}
+  .unit-meta b{display:block;font-size:15px;color:var(--text-dark);}
+  .unit-meta span{font-size:12px;color:var(--muted-dark);text-transform:uppercase;letter-spacing:.06em;}
+  .unit-info p.desc{color:#4B6862;font-size:14.5px;margin-bottom:24px;}
+
+  /* LOCATION */
+  .location-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center;}
+  .landmark-list{list-style:none;margin:0;padding:0;}
+  .landmark-list li{
+    display:flex;justify-content:space-between;align-items:center;padding:18px 0;
+    border-bottom:1px solid rgba(244,238,225,.14);
+  }
+  .landmark-list b{font-weight:600;font-size:15px;}
+  .landmark-list span{font-size:13px;color:var(--gold-light);font-weight:700;white-space:nowrap;margin-left:16px;}
+  .map-box{background:var(--ink-2);border-radius:24px;padding:14px;border:1px solid rgba(244,238,225,.12);}
+
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .gallery-grid .g-wide{grid-column:span 2;}
+  .g-card{
+    position:relative;border-radius:18px;overflow:hidden;min-height:230px;
+    display:flex;align-items:flex-end;padding:22px;color:#fff;
+  }
+  .g-card span{font-weight:700;font-size:14px;position:relative;z-index:2;}
+  .g-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(0,0,0,.45), transparent 55%);}
+  .g1{background:linear-gradient(135deg,#1B524B,#0D2B28);}
+  .g2{background:linear-gradient(135deg,#C99A4B,#8A6A2E);}
+  .g3{background:linear-gradient(135deg,#3C7269,#173D38);}
+  .g4{background:linear-gradient(135deg,#E6C788,#B98A3E);}
+  .g5{background:linear-gradient(135deg,#0D2B28,#123F3A);}
+
+  /* CTA BAND */
+  .cta-band{background:var(--gold);padding:90px 0;color:var(--ink);}
+  .cta-inner{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .cta-inner h2{font-size:clamp(26px,3.2vw,36px);max-width:420px;}
+  .reg-form{display:grid;gap:12px;}
+  .reg-form input, .reg-form select{
+    padding:15px 18px;border-radius:12px;border:1px solid rgba(13,43,40,.25);
+    background:rgba(255,255,255,.55);font-family:'Manrope',sans-serif;font-size:14.5px;color:var(--ink);
+  }
+  .reg-form input::placeholder{color:rgba(13,43,40,.55);}
+  .reg-form button{margin-top:4px;}
+  #formMsg{margin-top:12px;font-size:13.5px;font-weight:700;min-height:18px;}
+
+  /* FOOTER */
+  .site-footer{background:#081E1C;color:var(--muted-light);padding:80px 0 30px;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(244,238,225,.1);}
+  .footer-grid h4{color:var(--text-light);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;}
+  .footer-grid p, .footer-grid a{font-size:14px;line-height:2;display:block;color:var(--muted-light);}
+  .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:26px;font-size:12.5px;color:#5C7570;}
+
+  [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  [data-reveal].in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    [data-reveal]{opacity:1;transform:none;transition:none;}
+    .btn,.amenity{transition:none;}
+  }
+
+  @media (max-width:980px){
+    .nav{display:none;}
+    .menu-toggle{display:block;}
+    .intro-grid,.location-grid,.unit-panel,.cta-inner{grid-template-columns:1fr;}
+    .hero-stats{grid-template-columns:repeat(2,1fr);}
+    .amenities-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .amenities-grid,.gallery-grid,.footer-grid,.hero-stats{grid-template-columns:1fr;}
+    .gallery-grid .g-wide{grid-column:span 1;}
+    .unit-meta{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="logo">Cửu Long<span>RIVERSIDE</span></div>
+    <nav class="nav">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#tien-ich">Tiện ích</a>
+      <a href="#can-ho">Căn hộ</a>
+      <a href="#vi-tri">Vị trí</a>
+      <a href="#thu-vien">Thư viện</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <div class="header-cta">
+      <a class="hotline-btn" href="tel:19006868">Hotline 1900 6868</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="grain"></div>
+  <svg class="skyline" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 400 L0 260 L40 260 L40 200 L80 200 L80 240 L120 240 L120 150 L170 150 L170 260 L210 260 L210 100 L270 100 L270 260 L310 260 L310 190 L360 190 L360 260 L420 260 L420 60 L480 60 L480 260 L520 260 L520 220 L600 220 L600 400 Z" stroke="#E6C788" stroke-width="1.2" stroke-opacity="0.5"/>
+    <path d="M0 400 Q150 360 300 380 T600 360 L600 400 Z" fill="#0D2B28" fill-opacity="0.9"/>
+    <path d="M0 380 Q150 340 300 360 T600 340" stroke="#C99A4B" stroke-width="1.5" stroke-opacity="0.6" fill="none"/>
+  </svg>
+  <div class="hero-inner">
+    <p class="eyebrow" data-reveal>Phù Sa Land trân trọng giới thiệu</p>
+    <h1 data-reveal>Sống chậm,<br><em>bên dòng Cửu Long.</em></h1>
+    <p class="hero-desc" data-reveal>Tổ hợp căn hộ ven sông Hậu giữa lòng Ninh Kiều — nơi nhịp sống hiện đại gặp gỡ phù sa miền Tây. 1 tòa, 28 tầng, 312 căn, 100% căn hộ nhìn sông hoặc nhìn vườn.</p>
+    <div class="hero-cta" data-reveal>
+      <button class="btn btn-gold" onclick="document.getElementById('lien-he').scrollIntoView()">Đăng ký xem căn mẫu</button>
+      <a class="btn btn-outline" href="#can-ho">Xem loại căn hộ</a>
+    </div>
+    <div class="hero-stats" data-reveal>
+      <div><div class="stat-num" data-count="312">0</div><div class="stat-label">Căn hộ</div></div>
+      <div><div class="stat-num" data-count="28">0</div><div class="stat-label">Tầng cao</div></div>
+      <div><div class="stat-num" data-count="100">0</div><div class="stat-label">% view sông / vườn</div></div>
+      <div><div class="stat-num" data-count="2027">0</div><div class="stat-label">Năm bàn giao</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gioi-thieu" class="section section-light">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="pier">Bến 01</span>
+      <h2>Giới thiệu dự án</h2>
+    </div>
+    <div class="intro-grid">
+      <div class="intro-text" data-reveal>
+        <p>Cửu Long Riverside tọa lạc ngay mặt tiền đường Cách Mạng Tháng 8, quận Ninh Kiều — chỉ 10 phút đến trung tâm thành phố và bến Ninh Kiều. Dự án thừa hưởng trọn vẹn cảnh quan sông Hậu, nơi mỗi ban công đều có thể đón gió sông mỗi sáng.</p>
+        <p>Thiết kế lấy cảm hứng từ những ngôi nhà sàn miền Tây, kết hợp vật liệu hiện đại và mảng xanh nội khu dày đặc, hướng đến một cộng đồng cư dân sống chậm, gắn kết và gần gũi thiên nhiên.</p>
+      </div>
+      <div class="intro-stats" data-reveal>
+        <div class="istat"><div class="stat-num" data-count="18500">0</div><div class="stat-label">M² tổng diện tích</div></div>
+        <div class="istat"><div class="stat-num" data-count="42">0</div><div class="stat-label">% mật độ xây dựng</div></div>
+        <div class="istat"><div class="stat-num" data-count="6">0</div><div class="stat-label">Loại hình căn hộ</div></div>
+        <div class="istat"><div class="stat-num" data-count="800">0</div><div class="stat-label">M chiều dài bờ kè ven sông</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tien-ich" class="section section-dark">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="pier">Bến 02</span>
+      <h2>Tiện ích nội khu</h2>
+    </div>
+    <div class="amenities-grid" data-reveal>
+      <div class="amenity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 17c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/><path d="M2 12c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/><path d="M5 7V3M12 7V3M19 7V3"/></svg>
+        <h3>Hồ bơi vô cực</h3>
+        <p>Tầng mái hướng sông, bể tràn vô cực ngắm hoàng hôn trên sông Hậu.</p>
+      </div>
+      <div class="amenity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16M6 8v8M18 8v8"/><circle cx="6" cy="6" r="1.5"/><circle cx="18" cy="6" r="1.5"/><circle cx="6" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg>
+        <h3>Phòng gym &amp; yoga</h3>
+        <p>Trang thiết bị nhập khẩu, lớp yoga buổi sáng nhìn ra công viên ven sông.</p>
+      </div>
+      <div class="amenity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 7v6c0 5 4 7.5 8 8 4-.5 8-3 8-8V7l-8-4Z"/></svg>
+        <h3>An ninh 24/7</h3>
+        <p>Kiểm soát ra vào bằng thẻ từ, camera AI toàn khu, bảo vệ tuần tra liên tục.</p>
+      </div>
+      <div class="amenity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v6M12 22v-6M5 12c0-4 3-7 7-7s7 3 7 7-3 7-7 7-7-3-7-7Z"/></svg>
+        <h3>Công viên ven sông</h3>
+        <p>800m đường dạo bộ, vườn cây bản địa và khu vui chơi trẻ em ven bờ kè.</p>
+      </div>
+      <div class="amenity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13h18M5 13l2-6h10l2 6M7 17h.01M17 17h.01"/></svg>
+        <h3>Hầm để xe thông minh</h3>
+        <p>2 tầng hầm, hệ thống định vị chỗ đỗ tự động, sạc xe điện sẵn sàng.</p>
+      </div>
+      <div class="amenity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18V8l8-5 8 5v10M4 18h16M9 18v-5h6v5"/></svg>
+        <h3>Bến du thuyền mini</h3>
+        <p>Bến tàu nội khu riêng cho cư dân, kết nối tour sông nước cuối tuần.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="can-ho" class="section section-light">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="pier">Bến 03</span>
+      <h2>Loại căn hộ</h2>
+    </div>
+
+    <div class="unit-tabs" data-reveal>
+      <button class="unit-tab-btn active" data-tab="t1">1 Phòng ngủ</button>
+      <button class="unit-tab-btn" data-tab="t2">2 Phòng ngủ</button>
+      <button class="unit-tab-btn" data-tab="t3">3 Phòng ngủ</button>
+      <button class="unit-tab-btn" data-tab="t4">Penthouse</button>
+    </div>
+
+    <div class="unit-panel active" id="t1" data-reveal>
+      <div class="unit-visual"><span>Mặt bằng minh họa — 1PN</span></div>
+      <div class="unit-info">
+        <h3>Căn 1 phòng ngủ</h3>
+        <p class="unit-price">Từ 1,89 tỷ VNĐ</p>
+        <div class="unit-meta">
+          <div><b>52 – 58 m²</b><span>Diện tích</span></div>
+          <div><b>1 PN · 1 WC</b><span>Bố trí</span></div>
+          <div><b>View vườn</b><span>Hướng nhìn</span></div>
+          <div><b>04 căn / tầng</b><span>Mật độ</span></div>
+        </div>
+        <p class="desc">Phù hợp người độc thân hoặc cặp đôi trẻ, ban công rộng đón nắng sáng, bếp mở liên thông phòng khách.</p>
+        <button class="btn btn-outline-dark" onclick="document.getElementById('lien-he').scrollIntoView()">Nhận báo giá chi tiết</button>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="t2" data-reveal>
+      <div class="unit-visual"><span>Mặt bằng minh họa — 2PN</span></div>
+      <div class="unit-info">
+        <h3>Căn 2 phòng ngủ</h3>
+        <p class="unit-price">Từ 2,65 tỷ VNĐ</p>
+        <div class="unit-meta">
+          <div><b>72 – 80 m²</b><span>Diện tích</span></div>
+          <div><b>2 PN · 2 WC</b><span>Bố trí</span></div>
+          <div><b>View sông</b><span>Hướng nhìn</span></div>
+          <div><b>06 căn / tầng</b><span>Mật độ</span></div>
+        </div>
+        <p class="desc">Lựa chọn phổ biến cho gia đình nhỏ, phòng ngủ chính có ban công riêng nhìn thẳng ra sông Hậu.</p>
+        <button class="btn btn-outline-dark" onclick="document.getElementById('lien-he').scrollIntoView()">Nhận báo giá chi tiết</button>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="t3" data-reveal>
+      <div class="unit-visual"><span>Mặt bằng minh họa — 3PN</span></div>
+      <div class="unit-info">
+        <h3>Căn 3 phòng ngủ</h3>
+        <p class="unit-price">Từ 3,95 tỷ VNĐ</p>
+        <div class="unit-meta">
+          <div><b>98 – 110 m²</b><span>Diện tích</span></div>
+          <div><b>3 PN · 2 WC</b><span>Bố trí</span></div>
+          <div><b>Góc, 2 view</b><span>Hướng nhìn</span></div>
+          <div><b>02 căn / tầng</b><span>Mật độ</span></div>
+        </div>
+        <p class="desc">Căn góc với hai mặt thoáng, phòng sinh hoạt chung rộng rãi, phù hợp gia đình ba thế hệ.</p>
+        <button class="btn btn-outline-dark" onclick="document.getElementById('lien-he').scrollIntoView()">Nhận báo giá chi tiết</button>
+      </div>
+    </div>
+
+    <div class="unit-panel" id="t4" data-reveal>
+      <div class="unit-visual"><span>Mặt bằng minh họa — Penthouse</span></div>
+      <div class="unit-info">
+        <h3>Penthouse song lập</h3>
+        <p class="unit-price">Liên hệ giữ chỗ</p>
+        <div class="unit-meta">
+          <div><b>180 – 220 m²</b><span>Diện tích</span></div>
+          <div><b>4 PN · 3 WC</b><span>Bố trí</span></div>
+          <div><b>360° view sông</b><span>Hướng nhìn</span></div>
+          <div><b>02 căn / tòa</b><span>Số lượng</span></div>
+        </div>
+        <p class="desc">Hai tầng thông tầng, sân vườn riêng trên cao, hồ bơi mini và thang máy riêng cho chủ nhân.</p>
+        <button class="btn btn-outline-dark" onclick="document.getElementById('lien-he').scrollIntoView()">Nhận báo giá chi tiết</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vi-tri" class="section section-dark">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="pier">Bến 04</span>
+      <h2>Vị trí kết nối</h2>
+    </div>
+    <div class="location-grid">
+      <ul class="landmark-list" data-reveal>
+        <li><b>Bến Ninh Kiều</b><span>10 phút</span></li>
+        <li><b>Bệnh viện Đa khoa TP. Cần Thơ</b><span>5 phút</span></li>
+        <li><b>Vincom Plaza Xuân Khánh</b><span>7 phút</span></li>
+        <li><b>Đại học Cần Thơ</b><span>12 phút</span></li>
+        <li><b>Sân bay Quốc tế Cần Thơ</b><span>15 phút</span></li>
+        <li><b>Chợ nổi Cái Răng</b><span>18 phút</span></li>
+      </ul>
+      <div class="map-box" data-reveal>
+        <svg viewBox="0 0 480 360" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="360" rx="12" fill="#0D2B28"/>
+          <path d="M-20 250 Q120 180 240 220 T520 180" stroke="#3C7269" stroke-width="46" fill="none" stroke-opacity=".5"/>
+          <path d="M-20 250 Q120 180 240 220 T520 180" stroke="#C99A4B" stroke-width="1.5" fill="none" stroke-opacity=".7"/>
+          <path d="M40 20 L40 340" stroke="#244F49" stroke-width="2"/>
+          <path d="M180 0 L200 360" stroke="#244F49" stroke-width="2"/>
+          <path d="M340 0 L320 360" stroke="#244F49" stroke-width="2"/>
+          <circle cx="220" cy="205" r="7" fill="#E6C788"/>
+          <circle cx="220" cy="205" r="13" fill="none" stroke="#E6C788" stroke-width="1.5"/>
+          <text x="236" y="200" fill="#F4EEE1" font-family="Manrope, sans-serif" font-size="13" font-weight="700">Cửu Long Riverside</text>
+          <circle cx="100" cy="120" r="4" fill="#E6C788" fill-opacity=".7"/>
+          <text x="112" y="124" fill="#B9CEC8" font-family="Manrope, sans-serif" font-size="11">Vincom Plaza</text>
+          <circle cx="340" cy="270" r="4" fill="#E6C788" fill-opacity=".7"/>
+          <text x="352" y="274" fill="#B9CEC8" font-family="Manrope, sans-serif" font-size="11">Bến Ninh Kiều</text>
+          <circle cx="380" cy="100" r="4" fill="#E6C788" fill-opacity=".7"/>
+          <text x="280" y="90" fill="#B9CEC8" font-family="Manrope, sans-serif" font-size="11">Sân bay Cần Thơ</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="thu-vien" class="section section-light">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="pier">Bến 05</span>
+      <h2>Thư viện hình ảnh</h2>
+    </div>
+    <div class="gallery-grid" data-reveal>
+      <div class="g-card g-wide g1"><span>Phối cảnh tổng thể dự án</span></div>
+      <div class="g-card g2"><span>Hồ bơi vô cực tầng mái</span></div>
+      <div class="g-card g3"><span>Sảnh đón cư dân</span></div>
+      <div class="g-card g4"><span>Phòng khách căn mẫu 2PN</span></div>
+      <div class="g-card g-wide g5"><span>Công viên ven sông về đêm</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="lien-he">
+  <div class="wrap cta-inner">
+    <h2 data-reveal>Giữ chỗ căn ưng ý trước khi mở bán đợt tiếp theo</h2>
+    <form class="reg-form" id="regForm" data-reveal>
+      <input type="text" placeholder="Họ và tên" required>
+      <input type="tel" placeholder="Số điện thoại" required pattern="[0-9]{9,11}">
+      <select required>
+        <option value="" disabled selected>Loại căn quan tâm</option>
+        <option>1 phòng ngủ</option>
+        <option>2 phòng ngủ</option>
+        <option>3 phòng ngủ</option>
+        <option>Penthouse</option>
+      </select>
+      <button type="submit" class="btn" style="background:var(--ink);color:var(--gold-light);">Gửi yêu cầu tư vấn</button>
+      <p id="formMsg"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Cửu Long Riverside</h4>
+        <p style="max-width:280px;">Đường Cách Mạng Tháng 8, Quận Ninh Kiều, TP. Cần Thơ.<br>Chủ đầu tư: Tập đoàn Phù Sa Land.</p>
+      </div>
+      <div>
+        <h4>Liên kết</h4>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#can-ho">Loại căn hộ</a>
+        <a href="#vi-tri">Vị trí</a>
+        <a href="#lien-he">Đăng ký tư vấn</a>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <a href="tel:19006868">Hotline: 1900 6868</a>
+        <a href="mailto:info@cuulongriverside.vn">info@cuulongriverside.vn</a>
+        <a href="#">8:00 – 20:00 mỗi ngày</a>
+      </div>
+      <div>
+        <h4>Mạng xã hội</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Zalo OA</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cửu Long Riverside — Phù Sa Land. Trang demo dùng cho mục đích minh họa.</span>
+      <span>Hình ảnh, phối cảnh, giá bán mang tính chất minh họa và có thể thay đổi theo quy hoạch được duyệt.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu (simple toggle of nav visibility)
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.querySelector('.nav');
+  menuToggle.addEventListener('click', () => {
+    const open = nav.style.display === 'flex';
+    nav.style.display = open ? 'none' : 'flex';
+    nav.style.flexDirection = 'column';
+    nav.style.position = 'absolute';
+    nav.style.top = '64px';
+    nav.style.left = '0';
+    nav.style.right = '0';
+    nav.style.background = '#0D2B28';
+    nav.style.padding = '20px 28px';
+    nav.style.gap = '16px';
+  });
+
+  // Unit tabs
+  document.querySelectorAll('.unit-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.unit-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.unit-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Reveal on scroll + count-up
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counted = new WeakSet();
+
+  function animateCount(el){
+    const target = parseInt(el.dataset.count, 10);
+    if(prefersReduced){ el.textContent = target.toLocaleString('vi-VN'); return; }
+    let start = 0;
+    const duration = 1100;
+    const startTime = performance.now();
+    function tick(now){
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('vi-VN');
+      if(progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        entry.target.querySelectorAll('[data-count]').forEach(el => {
+          if(!counted.has(el)){
+            counted.add(el);
+            animateCount(el);
+          }
+        });
+        if(entry.target.dataset.count && !counted.has(entry.target)){
+          counted.add(entry.target);
+          animateCount(entry.target);
+        }
+      }
+    });
+  }, { threshold: 0.25 });
+
+  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+  // Form submit (demo only)
+  document.getElementById('regForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('formMsg').textContent = 'Cảm ơn bạn! Đội ngũ tư vấn sẽ liên hệ trong vòng 24h.';
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>
